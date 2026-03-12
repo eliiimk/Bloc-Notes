@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bloc-Notes</title>
+    <style>
+        body {
+            background: #222; 
+            color: white;
+            margin: 0;
+            font-family: sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .menu-bar {
+            background: #333;
+            padding: 8px;
+            border-bottom: 1px solid #444;
+        }
+        .menu-bar button {
+            margin-right: 5px;
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+        #texte {
+            width: 100%;
+            height: 100%;
+            flex: 1;
+            background: #1a1a1a;
+            color: #00ff00; 
+            font-family: 'Courier New', monospace; 
+            font-size: 15px;
+            padding: 15px;
+            border: none;
+            outline: none;
+            resize: none;
+        }
+        #compteur {
+            font-size: 12px;
+            margin-left: 20px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu-bar">
+        <button id="btnOuvrir">Ouvrir</button>
+        <button id="btnSauver">Enregistrer</button>
+        <span id="compteur">0 caractères</span>
+    </div>
+
+    <textarea id="texte" placeholder="Écrire ici..."></textarea>
+
+    <script>
+        const zone = document.getElementById('texte');
+        const affichageCompte = document.getElementById('compteur');
+        zone.addEventListener('input', () => {
+            let nb = zone.value.length;
+            affichageCompte.innerText = nb + " caractères";
+        });
+        document.getElementById('btnOuvrir').onclick = async () => {
+            const data = await window.api.openFile();
+            if(data) {
+                zone.value = data.content;
+            }
+        };
+        document.getElementById('btnSauver').onclick = async () => {
+            await window.api.saveFile({ content: zone.value });
+        };
+    </script>
+</body>
+</html>
